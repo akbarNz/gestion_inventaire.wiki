@@ -1,7 +1,7 @@
 ## Functionalities
 ### Core Functionalities
 1. **Consolidate CSV Files**: Merge multiple CSV files into a single database.
-2. **Rapid Search**: Search inventory by product, category, price, etc.
+2. **Rapid Search**: Search inventory by product Id or name, category, price, etc.
 3. **Generate Summary Report**: Create and export summary reports as CSV files.
 
 ### Additional Functionalities
