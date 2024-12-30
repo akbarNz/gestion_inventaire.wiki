@@ -17,7 +17,5 @@ The Minimum Viable Product (MVP) for **StockGenius** will include the following 
 - Consolidate CSV files
 - Rapid search by product and category
 - Generate summary reports
-- Change product price
-- Calculate price VAT included
 
 The prototype will be developed and tested within the first 3 months to gather feedback and make necessary adjustments before the final release.
