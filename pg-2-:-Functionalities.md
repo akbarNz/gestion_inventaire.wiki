@@ -1,8 +1,38 @@
+# StockGenius Wiki
+
 ## Functionalities
+
 ### Core Functionalities
-1. **Consolidate CSV Files**: Merge multiple CSV files into a single database.
-2. **Rapid Search**: Search inventory by product Id or name, category, price, etc.
-3. **Generate Summary Report**: Create and export summary reports as CSV files.
+1. **Consolidate CSV Files**
+   - Merge multiple CSV files into a single database
+   - Support for different product categories and suppliers
+
+2. **Rapid Search**
+   - Search inventory by product ID, name, category, price
+   - Filter products by supplier, stock level, and reorder status
+
+3. **Generate Summary Report**
+   - Create and export summary reports as CSV files
+   - Include stock levels and order history
+
+4. **Supplier Management**
+   - Create and manage supplier profiles
+   - Track supplier product catalogs
+   - Update supplier contact information
+   - Monitor supplier order history
+
+5. **Automated Purchase Orders**
+   - Monitor stock levels automatically
+   - Generate purchase orders at reorder points
+   - Track expected delivery dates
+   - Manage order status lifecycle
+
+6. **Sales Analytics Dashboard**
+   - Real-time sales metrics
+   - Top selling products analysis
+   - Category performance tracking
+   - Low stock alerts
+   - Export analytics reports
 
 ### Additional Functionalities
 1. **Change Product Price**: Update the price of a product based on its ProductId.
@@ -12,109 +42,97 @@
 5. **Sales Summary**: Generate a summary of sales.
 6. **View Program State**: CLI functionality to view the current state of the program.
 
-# Class Descriptions and Usage Examples
+## Class Descriptions and Usage Examples
 
-## Product
-
-**Description:** The `Product` class represents an item in the inventory. It contains attributes such as `product_id`, `name`, `quantity`, `price`, and a reference to its category. It provides methods to update the price, calculate the price with VAT, and other utility methods.
-
-**Usage Example:**
+### Product
+**Description**: The `Product` class represents an item in the inventory with supplier and reorder point management.
 
 ```python
-# Create a category
+# Create a category and supplier
 category = Category("Electronics", 0.2)
+supplier = Supplier("S001", "TechWorld", "John Smith", 
+                   "john@tech.com", "123-456-7890", "Tech St")
 
-# Create a product
-product = Product("P001", "Laptop", 10, 1500.0, category)
-
-# Update the price of the product
-product.set_price(1600.0)
-
-# Calculate the price with VAT
-price_with_vat = product.calculate_price_with_vat()
-print(price_with_vat)
+# Create a product with supplier and reorder points
+product = Product("P001", "Laptop", 10, 1500.0, category, supplier)
+product.reorder_point = 5
+product.optimal_stock = 20
 ```
 
-## Category
-
-**Description:** The `Category` class represents a category of products. It contains attributes such as `name` and `vat`. It provides methods to get and set the VAT rate for the category.
-
-**Usage Example:**
+### Supplier
+**Description**: The `Supplier` class manages supplier information and product catalogs.
 
 ```python
-# Create a category
-category = Category("Electronics", 0.2)
+# Create a supplier
+supplier = Supplier("S001", "TechWorld Inc", "John Smith", 
+                   "john@techworld.com", "123-456-7890", 
+                   "123 Tech Street")
 
-# Update the VAT rate for the category
-category.set_vat(0.18)
+# Add products to supplier catalog
+supplier.add_product(product1)
+supplier.add_product(product2)
 
-# Get the VAT rate
-vat_rate = category.get_vat()
-print(vat_rate)
+# Update contact information
+supplier.update_contact_info(
+    email="new@techworld.com",
+    phone="987-654-3210",
+    contact_person="Jane Doe"
+)
 ```
 
-## Inventory
-
-**Description:** The `Inventory` class manages the collection of products, categories, and orders. It provides methods to add, remove, and search for products and orders, update product prices, update category VAT rates, and generate reports.
-
-**Usage Example:**
+### OrderManager
+**Description**: Handles automated purchase order generation based on inventory levels.
 
 ```python
-# Create an inventory
-inventory = Inventory()
+# Initialize order manager
+order_manager = OrderManager(inventory)
 
-# Add a product to the inventory
-inventory.add_product(product)
+# Check stock and generate purchase orders
+order_manager.check_stock_levels()
 
-# Search for a product by name
-products = inventory.search_products_by_name("Laptop")
-for p in products:
-    print(p)
-
-# Update the price of a product
-inventory.update_product_price("P001", 1700.0)
-
-# Generate an inventory report
-report = inventory.generate_inventory_report()
-print(report)
+# Access generated purchase orders
+for order in inventory.purchase_orders:
+    print(f"Order {order.order_id}: {len(order.products)} products")
 ```
 
-## Order
-
-**Description:** The `Order` class represents an order containing multiple products. It contains attributes such as `order_id`, `products`, and `total_price`. It provides methods to add and remove products from the order and calculate the total price.
-
-**Usage Example:**
+### SalesAnalytics
+**Description**: Provides sales analysis and dashboard generation.
 
 ```python
-# Create an order
-order = Order("O001", [product])
+# Create analytics instance
+analytics = SalesAnalytics(inventory)
 
-# Add a product to the order
-order.add_product(product)
+# Generate and display dashboard
+dashboard = analytics.generate_dashboard()
+print(dashboard)
 
-# Calculate the total price of the order
-total_price = order.calculate_total_price()
-print(total_price)
+# Save dashboard to file
+with open('output/dashboard.txt', 'w') as f:
+    f.write(dashboard)
 ```
 
 ## Associations
 
 ### Product and Category
-
 A `Product` belongs to a `Category`.
 
-### Inventory and Product
+### Product and Supplier
+A `Product` is supplied by a `Supplier`. A `Supplier` can supply multiple `Products`.
 
+### Inventory and Product
 An `Inventory` contains multiple `Products`. Methods in `Inventory` manage the collection of `Products`.
 
 ### Inventory and Category
-
 An `Inventory` contains multiple `Categories`. Methods in `Inventory` manage the collection of `Categories`.
 
 ### Inventory and Order
-
 An `Inventory` contains multiple `Orders`. Methods in `Inventory` manage the collection of `Orders`.
 
-### Order and Product
+### Inventory and Supplier
+An `Inventory` contains multiple `Suppliers`. Methods in `Inventory` manage the collection of `Suppliers`.
 
-An `Order` contains multiple `Products`. Methods in `Order` manage the collection of `Products` and calculate the total price.
+### PurchaseOrder and Supplier
+A `PurchaseOrder` is associated with a specific `Supplier` who will fulfill the order.
+
+### OrderManager and Inventory
+An `OrderManager` monitors an `Inventory` and generates purchase orders based on stock
